@@ -1,0 +1,35 @@
+﻿
+@{
+    ViewData["Title"] = "Bids";
+}
+
+<h3>Submitted bids</h3>
+
+<table class="table">
+    <tr><td><p>Name</p></td><td><p> Loan type</p></td></tr>
+    @foreach(var b in ViewBag.Bids)
+    {
+        <tr><td><p>@b.Name</p></td><td><p> @b.CreditHead</p></td></tr>
+    }
+</table>
+
+<h3>Loan application form</h3>
+
+<form method="post" action="">
+    <table class="table">
+        <tr><td><p>Enter your name</p></td><td><input type="text" name="Name" /></td></tr>
+        <tr><td><p>Choose loan type from the list</p></td>
+        <td>
+            <select name="CreditHead">
+                    @foreach(var c in ViewBag.Credits)
+                    {
+                        <option>@c.Head</option>
+                    }
+            </select>
+        </td>    
+        </tr>
+        <tr><td><input type="submit" value="Send" /></td>
+            <td></td></tr>
+    </table>
+</form>
+
